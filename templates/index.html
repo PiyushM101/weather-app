@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card">
+            <h1>🌤️ USA Weather App</h1>
+            
+            <div class="search-section">
+                <label for="city-input">Select a City:</label>
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        placeholder="Type a city name..."
+                        autocomplete="off"
+                    >
+                    <ul id="suggestions" class="suggestions-list"></ul>
+                </div>
+                <button id="search-btn">Get Weather</button>
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+            <div id="loading" class="loading" style="display: none;">Loading...</div>
+
+            <div id="weather-result" class="weather-result" style="display: none;">
+                <div class="weather-header">
+                    <h2 id="city-name"></h2>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature-section">
+                        <span id="temperature" class="temperature"></span>
+                        <span class="unit">°F</span>
+                    </div>
+                    <div class="condition-section">
+                        <img id="weather-icon" src="" alt="Weather icon" class="weather-icon">
+                        <span id="condition" class="condition"></span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail">
+                        <span class="label">Feels Like:</span>
+                        <span id="feels-like" class="value"></span>°F
+                    </div>
+                    <div class="detail">
+                        <span class="label">Humidity:</span>
+                        <span id="humidity" class="value"></span>%
+                    </div>
+                    <div class="detail">
+                        <span class="label">Wind Speed:</span>
+                        <span id="wind-speed" class="value"></span> mph
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
